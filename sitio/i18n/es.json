@@ -1,6 +1,6 @@
 {
   "_comment": "Interfaz en español. REGISTRO: español neutro, sin voseo ni tuteo en los imperativos (se usan infinitivos e impersonales) para que sirva en España y en América. Ningún valor de este archivo es un dato de equipaje: las medidas, condiciones y citas viven en operators.json y NO se traducen. Los textos con {llaves} reciben valores calculados.",
-  "doc_title": "¿Entra tu maleta?",
+  "doc_title": "¿Entra tu maleta? Medidas de equipaje de mano | Willitboard",
   "meta_description": "Comprueba tu maleta contra los límites oficiales de equipaje de mano de aerolíneas de Europa y Latinoamérica, y de trenes y ferris europeos. Cada límite enlaza a la página del propio operador y muestra la fecha en que se comprobó.",
   "nav_label": "Idioma",
   "h1": "¿Entra tu maleta?",

@@ -1,6 +1,6 @@
 {
   "_comment": "Interfaz en inglés. Ningún valor de este archivo es un dato de equipaje: las medidas, condiciones y citas viven en operators.json. Los textos con {llaves} reciben valores calculados.",
-  "doc_title": "Will Your Bag Fit?",
+  "doc_title": "Will Your Bag Fit? Cabin Bag Size Checker | Willitboard",
   "meta_description": "Check your bag against the official cabin baggage limits of airlines in Europe and Latin America, and of European trains and ferries. Every limit links to the operator's own page and shows the date it was checked.",
   "nav_label": "Language",
   "h1": "Will your bag fit?",
