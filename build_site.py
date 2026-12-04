@@ -54,6 +54,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+TEXTS_DIR = ROOT / "sitio" / "textos"
 SITE_DIR = ROOT / "sitio"
 TEMPLATE = SITE_DIR / "template.html"
 TEMPLATE_OP = SITE_DIR / "template_operator.html"
@@ -193,7 +194,7 @@ COMPUTED_HOME = {"LANG", "CANONICAL", "NAV_EN_CUR", "NAV_ES_CUR", "STRINGS_JSON"
 COMPUTED_OP = {"LANG", "CANONICAL", "STYLE", "DOC_TITLE", "META_DESCRIPTION", "HEAD_EXTRA", "BRAND",
                "HREF_EN", "HREF_ES", "NAV_EN_PATH", "NAV_ES_PATH",
                "NAV_EN_CUR", "NAV_ES_CUR", "CRUMBS", "H1", "STANDFIRST",
-               "PROVENANCE", "ALLOWANCES", "RULE", "WHEELS", "CAVEATS", "FAQ",
+               "PROVENANCE", "ALLOWANCES", "RULE", "WHEELS", "CAVEATS", "FAQ", "PLAIN",
                "CHECKER_HREF", "FICHE_STAMP", "FOOTER_LINKS", "TOTOP",
                "KG_TILE", "BANNED_TILE", "TRY", "COMPARE", "COMPARE_HREF", "HEAD_MOD",
                "FICHE_JS", "OP_JSON", "FICHE_STRINGS", "VERDICT_JS", "NOGO_JS"}
@@ -630,6 +631,49 @@ def _faq_dims(allow) -> str:
 def _faq_named(S: dict, key: str, fare, **kw) -> str:
     """Usa la variante `_named` si el operador tiene tarifa de referencia."""
     return t(S, key + "_named", fare=esc(fare), **kw) if fare else t(S, key, **kw)
+
+
+def block_plain(op, lang: str) -> str:
+    """
+    04/12/2026: texto propio de la ficha ("en palabras simples"), escrito a mano
+    para cada aerolínea e idioma en sitio/textos/<id>.<lang>.txt. Primera línea:
+    el título; después, párrafos separados por una línea en blanco. Texto plano,
+    se escapa entero. Si el archivo no existe, la ficha queda igual que antes.
+    Las cifras del texto las controla pruebas/test_textos_propios.py: cada una
+    tiene que aparecer también en el resto de la ficha, que sale del dataset.
+    """
+    f = TEXTS_DIR / f"{op['id']}.{lang}.txt"
+    if not f.exists():
+        return ""
+    blocks = [b.strip() for b in f.read_text(encoding="utf-8").strip().split("\n\n") if b.strip()]
+    title, paras = blocks[0], blocks[1:]
+    if "\n" in title or not paras:
+        sys.exit(f"ERROR: {f.name}: la primera línea es el título y después va al menos un párrafo.")
+    # las medidas (40 × 30 × 20 cm) no se cortan entre líneas, igual que en el resto de la ficha
+    dims = re.compile(r"\d+(?:[.,]\d+)? × \d+(?:[.,]\d+)? × \d+(?:[.,]\d+)?(?: cm)?")
+    body = "\n".join(
+        "    <p>" + dims.sub(lambda m: f'<span class="dims">{m.group(0)}</span>', esc(" ".join(b.split()))) + "</p>"
+        for b in paras)
+    return (
+        '  <section class="glass tile--prose tile--plain prose" id="plain" aria-labelledby="plain-h">\n'
+        f'    <h2 id="plain-h">{esc(title)}</h2>\n'
+        f"{body}\n"
+        "  </section>\n\n"   # el salto va acá: sin texto propio, la ficha queda idéntica byte a byte
+    )
+
+
+def check_texts(published) -> None:
+    """Un texto propio tiene que existir en los dos idiomas y ser de un operador publicado."""
+    ids = {op["id"] for op in published}
+    found = {}
+    for f in sorted(TEXTS_DIR.glob("*.txt")):
+        oid, _, lang = f.stem.rpartition(".")
+        if lang not in ("en", "es") or oid not in ids:
+            sys.exit(f"ERROR: sitio/textos/{f.name}: el nombre tiene que ser <id publicado>.<en|es>.txt")
+        found.setdefault(oid, set()).add(lang)
+    for oid, langs in found.items():
+        if langs != {"en", "es"}:
+            sys.exit(f"ERROR: sitio/textos/: {oid} tiene texto propio solo en {sorted(langs)}; van los dos idiomas.")
 
 
 def block_faq(op, S: dict) -> str:
@@ -1708,6 +1752,7 @@ def main() -> None:
     for op in all_ops:
         ok, why = is_publishable(op)
         (published if ok else held).append(op if ok else (op, why))
+    check_texts(published)
 
     written = []
 
@@ -1761,6 +1806,7 @@ def main() -> None:
                 "NOGO_JS": NOGO_JS if op["limit_type"] == "dimensional" else "",
                 "CAVEATS": block_caveats(op, S),
                 "FAQ": block_faq(op, S),
+                "PLAIN": block_plain(op, lang),
                 "CHECKER_HREF": PAGES[lang][1],
                 "FICHE_STAMP": t(
                     S, "fiche_stamp",
