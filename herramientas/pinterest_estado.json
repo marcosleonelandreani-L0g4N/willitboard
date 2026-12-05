@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-22",
-  "ultimo_dia": "2026-12-04",
+  "ultimo_dia": "2026-12-05",
   "publicados": [
     "ryanair",
     "easyjet",
@@ -31,7 +31,8 @@
     "aerolineas-argentinas",
     "flybondi",
     "renfe",
-    "dfds"
+    "dfds",
+    "balearia"
   ],
   "liberado_el": {
     "ryanair": "2026-10-22",
@@ -63,6 +64,7 @@
     "aerolineas-argentinas": "2026-11-17",
     "flybondi": "2026-11-18",
     "renfe": "2026-11-19",
-    "dfds": "2026-11-20"
+    "dfds": "2026-11-20",
+    "balearia": "2026-12-05"
   }
 }
