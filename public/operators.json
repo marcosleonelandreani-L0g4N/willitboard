@@ -185,7 +185,7 @@
       "region": "EU",
       "limit_type": "dimensional",
       "source_url": "https://www.britishairways.com/en-gb/information/baggage-essentials/hand-baggage-allowances",
-      "verified_on": "2026-09-17",
+      "verified_on": "2026-12-05",
       "personal_item": {
         "included": true,
         "max_cm": {
@@ -217,7 +217,7 @@
         "online_from": null,
         "at_gate_from": null
       },
-      "days_since_verified": 79
+      "days_since_verified": 0
     },
     {
       "id": "stena-line",
@@ -704,7 +704,7 @@
       "region": "EU",
       "limit_type": "dimensional",
       "source_url": "https://www.jet2.com/en/baggage",
-      "verified_on": "2026-10-03",
+      "verified_on": "2026-12-05",
       "personal_item": {
         "included": true,
         "max_cm": {
@@ -736,7 +736,7 @@
         "online_from": null,
         "at_gate_from": null
       },
-      "days_since_verified": 63
+      "days_since_verified": 0
     },
     {
       "id": "sncf-tgv-inoui",
